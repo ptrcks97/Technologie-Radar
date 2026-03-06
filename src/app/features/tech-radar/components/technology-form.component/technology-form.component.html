@@ -1,0 +1,45 @@
+<mat-card appearance="outlined">
+  <form [formGroup]="form" class = "tech-form">
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Kategorie</mat-label>
+      <mat-select formControlName="quadrant">
+        @for(q of quadrants(); track q){
+          <mat-option [value]="q">{{q}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Ring</mat-label>
+      <mat-select formControlName="ring">
+        @for(r of rings(); track r){
+          <mat-option [value]="r">{{r}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Beschreibung Technologie</mat-label>
+      <textarea matInput formControlName="descriptionTechnology"></textarea>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Beschreibung Einordnung</mat-label>
+      <textarea matInput formControlName="description"></textarea>
+    </mat-form-field>
+
+    <button mat-raised-button type="button"
+            (click)="submit(TechnologyState.DRAFT)">
+      Entwurf speichern
+    </button>
+    <button mat-raised-button type="button"
+            (click)="submit(TechnologyState.PUBLISHED)">
+      Veröffentlichen
+    </button>
+  </form>
+</mat-card>

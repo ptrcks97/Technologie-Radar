@@ -1,0 +1,17 @@
+@if(auth.hasRole('CTO')){
+  <button mat-raised-button color="primary" (click)="openCreateDialog()">
+    Technologie hinzufügen
+  </button>
+}
+
+<app-technology-table
+  [items]="(technologies$ | async) ?? []"
+  (updateRequested)="updateTechnology($event)"
+  (updateRingRequested)="updateTechnologyRing($event)"
+  (deleteRequested)="onDeleteTechnology($event)"
+  (publishRequested)="publishTechnology($event)">
+</app-technology-table>
+<mat-divider></mat-divider>
+<app-technology-radar-diagram
+  [items]="(technologies$ | async) ?? []">
+</app-technology-radar-diagram>

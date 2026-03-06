@@ -1,0 +1,88 @@
+@startuml
+!define titlePartTech "Whitebox: Technologie-Radar"
+!define titlePartUser "Whitebox: User-Management"
+!define titlePartAuth "Whitebox: Welcome"
+!define frontendPart "Frontend (Angular)"
+!define actorAdmin "CTO"
+
+'features
+!$techDetail = {
+  "c": "components",
+  "d": "dialogs",
+  "m": "models",
+  "p": "pages",
+  "s": "services"
+}
+!$userDetail = {
+  "cu": "components",
+  "du": "dialogs",
+  "mu": "models",
+  "pu": "pages",
+  "su": "services"
+}
+!$userWelcome = {
+  "cw": "components",
+  "dw": "dialogs",
+  "mw": "models",
+  "pw": "pages",
+  "sw": "services"
+}
+actor actorAdmin
+  rectangle titlePartTech{
+    !foreach $k in $techDetail
+      rectangle "$techDetail[$k]" as $k
+    !endfor
+  }
+  actorAdmin --> p
+  p --> c
+  c --> d
+  c --> s
+  d --> s
+  s --> m
+
+
+  rectangle titlePartUser{
+    !foreach $k in $userDetail
+      rectangle "$userDetail[$k]" as $k
+    !endfor
+  }
+
+    actorAdmin --> pu
+    pu --> cu
+    cu --> du
+    cu --> su
+    du --> su
+    su --> mu
+
+
+    rectangle titlePartAuth{
+    !foreach $k in $userWelcome
+      rectangle "$userWelcome[$k]" as $k
+    !endfor
+  }
+
+    actorAdmin --> pw
+    pw --> cw
+    cw --> dw
+    cw --> sw
+    dw --> sw
+    sw --> mw
+
+
+
+    rectangle "Backend API (Express, REST)" as BE
+    s --> BE
+    su --> BE
+    sw --> BE
+
+    m -[hidden]-> BE
+    mu -[hidden]-> BE
+    mw -[hidden]-> BE
+
+    rectangle "Database (MongoDB)" as MongoDB
+
+    BE --> MongoDB
+
+
+
+@enduml

@@ -1,0 +1,21 @@
+.header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.user-list{
+  padding: 0;
+}
+
+.user-list-item{
+  height: auto;
+  padding: 0;
+  margin: 10px 0;
+  border: 1px solid #000000;
+  border-radius: 10px;
+}
+
+

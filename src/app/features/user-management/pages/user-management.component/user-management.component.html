@@ -1,0 +1,39 @@
+<div class = "header">
+  <h2>User Management</h2>
+  <button mat-stroked-button (click)="openAddUserDialog()">User hinzufügen</button>
+</div>
+
+<h3>User List </h3>
+<mat-list class="user-list">
+  @for (user of (users$ | async); track (user.id ?? user.email)){
+    <mat-list-item class="user-list-item">
+      <app-user-detail
+        [user] = "user"
+        [expanded] = "selectedUser?.id === user.id"
+        (userSelected)="selectUser($event)"
+        (onUserUpdate)="updateUser($event)"
+        (onUserDelete)="deleteUser($event)">
+      </app-user-detail>
+    </mat-list-item>
+    <mat-divider></mat-divider>
+  }
+</mat-list>
+
+@if (selectedUser){
+  <h3>Selected User</h3>
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <app-user-detail
+        [user] = "selectedUser"
+        [expanded] = "true"
+        (onUserUpdate)="updateUser($event)"
+        (onUserDelete)="deleteUser($event)">
+      </app-user-detail>
+    </mat-card-content>
+    <div>
+      <button mat-stroked-button type="button" (click)="selectUser(null)">
+        Reset
+      </button>
+    </div>
+  </mat-card>
+}

@@ -1,0 +1,31 @@
+@startuml
+!define titlePart "Whitebox: Frontend - Komponentenübersicht"
+!define frontendPart "Frontend (Angular)"
+!define actorAdmin "CTO"
+
+'features
+!$features = {
+  "um": "User-Management",
+  "tr": "Technologie-Radar",
+  "wp": "Welcome-Page"
+}
+actor actorAdmin
+  rectangle titlePart{
+    !foreach $k in $features
+      rectangle "$features[$k]"
+    !endfor
+  }
+
+actorAdmin --> "$features[wp]"
+"$features[wp]" <--> "$features[tr]"
+"$features[tr]" <--> "$features[um]"
+"$features[wp]" <--> "$features[um]"
+
+
+rectangle "Backend API (express, REST)" as BE
+rectangle "Datenbank (MongoDB)" as MongoDB
+
+
+titlePart --> BE
+BE --> MongoDB
+@enduml

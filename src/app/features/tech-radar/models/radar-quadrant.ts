@@ -1,0 +1,6 @@
+export enum RadarQuadrant {
+  TECHNIQUES = 'TECHNIQUES',
+  TOOLS = 'TOOLS',
+  PLATFORMS = 'PLATFORMS',
+  LANGUAGES = 'LANGUAGES',
+}

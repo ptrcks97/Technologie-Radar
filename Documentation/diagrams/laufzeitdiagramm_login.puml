@@ -1,0 +1,22 @@
+@startuml
+actor "CTO" as user
+participant "WebClient \n(UI und Frontend Service)" as Client
+participant "Backend API (REST)" as API
+database "MongoDB" as DB
+
+user -> Client: URL öffnen
+Client --> user: Login Seite (Welcome Seite) \nwird angezeigt
+user -> Client: Login-Daten eingeben
+Client -> API: POST /auth/login \n Payload: Credentials
+API -> DB: Fragt User ab
+DB --> API: User + Gehashtes Passwort
+
+alt Login Ok
+  API --> Client: token, user
+  Client -> Client: Token wird gespeichert
+  Client --> user: /tech-radar Seite wird angezeigt
+else Login invalid
+  API --> Client: Status 401, "Invalid Credentials"
+  Client --> User: Fehlermeldung wird angezeigt
+end
+@enduml

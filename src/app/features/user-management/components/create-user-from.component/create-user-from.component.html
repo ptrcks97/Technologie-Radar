@@ -1,0 +1,32 @@
+<mat-card appearance="outlined" class="input-card">
+  <form class="user-form" [formGroup]="userForm" (ngSubmit)="submitForm()">
+    <mat-form-field class="form-field">
+      <mat-label>Username</mat-label>
+      <input matInput placeholder="Username" formControlName="username" />
+    </mat-form-field>
+
+    <mat-form-field class="form-field">
+      <mat-label>email</mat-label>
+      <input matInput placeholder="email" formControlName="email"/>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Role: </mat-label>
+      <mat-select formControlName="role">
+        @for (role of roles; track $index){
+          <mat-option [value]="role">
+            {{role}}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="form-field">
+      <mat-label>Passwort</mat-label>
+      <input matInput type="password" placeholder="Passwort" formControlName="password" />
+    </mat-form-field>
+
+    <button [disabled]="userForm.invalid" type="submit" matButton="outlined">Hinzufügen</button>
+
+  </form>
+</mat-card>

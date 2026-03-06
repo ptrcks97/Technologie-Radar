@@ -1,0 +1,13 @@
+<h2 mat-dialog-title>Technologie hinzufügen</h2>
+<mat-dialog-content>
+  <app-technology-form
+    [initialValue]="data"
+    (create)="created($event)">
+  </app-technology-form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="cancel()">Abbrechen</button>
+</mat-dialog-actions>
+
+

@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>Technologie überarbeiten</h2>
+
+<div mat-dialog-content [formGroup]="form" class="dialog-content">
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Kategorie</mat-label>
+    <mat-select formControlName="ring">
+      @for (r of rings; track r){
+        <mat-option [value]="r">
+          {{r}}
+        </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Beschreibung Einordnung</mat-label>
+    <textarea matInput formControlName="description"></textarea>
+  </mat-form-field>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click) = "cancel()">Abbrechen</button>
+  <button mat-button (click) = "save()" [disabled]="form.invalid">Speichern</button>
+</div>

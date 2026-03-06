@@ -1,0 +1,68 @@
+<div class = "table-scroll-container">
+  <table mat-table [dataSource]="sortedItems" class="tech-table">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let t">{{t.name}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="quadrant">
+      <th mat-header-cell *matHeaderCellDef>Kategorie</th>
+      <td mat-cell *matCellDef="let t">{{t.quadrant}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="ring">
+      <th mat-header-cell *matHeaderCellDef>Ring</th>
+      <td mat-cell *matCellDef="let t">{{t.ring}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="descriptionTechnology">
+      <th mat-header-cell *matHeaderCellDef>Beschreibung Technologie</th>
+      <td mat-cell *matCellDef="let t" class="text-cell">{{t.descriptionTechnology}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef>Beschreibung der Einordnung</th>
+      <td mat-cell *matCellDef="let t" class="text-cell">{{t.description}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="state">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let t">
+        <span class="state-chip"> {{t.state}}</span>
+      </td>
+    </ng-container>
+
+
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>
+          @if(auth.hasRole('CTO')){
+            Aktionen
+          }
+        </th>
+        <td mat-cell *matCellDef="let t" class="actions-col">
+          @if(auth.hasRole('CTO')){
+              <div class="actions">
+            @if(t.state === TechnologyState.DRAFT){
+              <button mat-stroked-button (click)="requestPublished(t)">
+                Veröffentlichen
+              </button>
+            }
+            <button mat-button (click)="editTechnology(t)">
+              Bearbeiten
+            </button>
+            <button mat-button (click)="editTechnologyRing(t)">
+              Einordnung Ändern
+            </button>
+            <button mat-button class="danger" (click)="deleteTechnology(t)">
+              Löschen
+            </button>
+            </div>
+          }
+        </td>
+      </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns" [class.draft-row]="row.state === TechnologyState.DRAFT"></tr>
+  </table>
+</div>

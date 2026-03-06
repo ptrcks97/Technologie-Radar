@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+skinparam shadowing true
+skinparam componentStyle rectangle
+
+node "Docker Host" <<Lokaler PC>> as host{
+  node "docker-compose" <<docker-compose>> as compose{
+    node "Frontend: Technologie-Radar Client" <<container>> as Client
+    node "Backend: Technologie-Radar Server" <<container>> as server
+  }
+}
+
+node "MongoDB" <<externe Datenbank>> as MongoDB
+
+node "Client Browser" <<Lokaler PC>> as ClientBrowser{
+  artifact "TS/JS/CSS" as site
+}
+
+ClientBrowser -down-> Client
+Client - server: REST
+server -up- MongoDB: Speichern
+
+@enduml

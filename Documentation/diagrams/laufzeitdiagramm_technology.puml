@@ -1,0 +1,13 @@
+@startuml
+actor "CTO" as user
+participant "WebClient \n(UI und Frontend Service)" as Client
+participant "Backend API (REST)" as API
+database "MongoDB" as DB
+
+user -> Client: Erstellt Technologie\nTechnologie-Radar Formular ausfüllen
+Client -> API: POST /api/technology\nAuthorization:Bearer <token>\nPayload: Technology
+API -> DB: postTechnology(Technology)
+DB --> API: inserted(id)
+API --> Client: Status 201
+Client --> user: Technologie wird angezeigt
+@enduml

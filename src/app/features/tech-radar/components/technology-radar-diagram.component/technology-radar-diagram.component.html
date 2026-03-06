@@ -1,0 +1,101 @@
+<div class="radar">
+  <svg
+    class="radar_svg"
+    [attr.viewBox]="'0 0 ' + geometry.viewBoxSize + ' ' + geometry.viewBoxSize"
+    role="img"
+    aria-label="Tech Radar"
+  >
+    <g class="radar_rings">
+      @for (edge of ringEdges; track $index){
+        <circle
+          [attr.cx]="geometry.center"
+          [attr.cy]="geometry.center"
+          [attr.r]="ringEdgeRadius(edge)"
+          class ="radar_ring" />
+      }
+    </g>
+
+    <g class="radar_axes">
+      <line
+        [attr.x1]="geometry.center" y1="0"
+        [attr.x2]="geometry.center" [attr.y2]="geometry.viewBoxSize"
+        class="radar_axis"
+      />
+      <line
+        x1="0" [attr.y1]="geometry.center"
+        [attr.x2]="geometry.viewBoxSize" [attr.y2]="geometry.center"
+        class="radar_axis"
+      />
+    </g>
+    <g class="radar_quadrant-labels">
+      <text class="radar_quadrant-label"
+            [attr.x]="labelPad"
+            [attr.y]="labelPad"
+            text-anchor="start"
+            dominant-baseline="hanging"
+      >
+        {{ quadrants[0]?.label }}
+      </text>
+      <text class="radar_quadrant-label"
+            [attr.x]="geometry.viewBoxSize - labelPad"
+            [attr.y]="labelPad"
+            text-anchor="end"
+            dominant-baseline="hanging"
+      >
+        {{ quadrants[1]?.label }}
+      </text>
+      <text class="radar_quadrant-label"
+            [attr.x]="geometry.viewBoxSize - labelPad"
+            [attr.y]="geometry.viewBoxSize - labelPad"
+            text-anchor="end"
+            dominant-baseline="auto"
+      >
+        {{ quadrants[2]?.label }}
+      </text>
+      <text class="radar_quadrant-label"
+            [attr.x]="labelPad"
+            [attr.y]="geometry.viewBoxSize - labelPad"
+            text-anchor="start"
+            dominant-baseline="auto"
+      >
+        {{ quadrants[3]?.label }}
+      </text>
+    </g>
+
+    <!-- Ring Labels (rechts oben, simple list) -->
+    <g class="radar_ring-labels">
+      @for (ring of rings; let i = $index; track ring){
+        <text
+          class ="radar_ring-label"
+          [attr.x]="geometry.center"
+          [attr.y]="geometry.center - ringMidRadius(i)"
+          text-anchor="middle"
+          dominant-baseline="middle"
+        >
+          {{ring.label}}
+        </text>
+      }
+    </g>
+    <g class="radar_blips">
+      @for (item of items; track item){
+        @if (itemPosition(item); as p){
+          <circle
+            class = "radar_blip"
+            [ngClass] = "{'radar_blip--draft': item.state === TechnologyState.DRAFT}"
+            [attr.cx]="p.x"
+            [attr.cy]="p.y"
+            r="10"
+          />
+          <text
+            class="radar_blip-label"
+            [attr.x]="labelX(p.x)"
+            [attr.y]="labelY(p.y)"
+            [attr.text-anchor]="labelAnchor(p.x)"
+          >
+            {{item.name}}
+          </text>
+        }
+      }
+    </g>
+  </svg>
+</div>

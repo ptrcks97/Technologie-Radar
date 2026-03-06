@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+!define actorAdmin "CTO"
+!define frontendPart "Frontend (Angular)"
+!define backendPart "Backend (Express, REST)"
+!define databasePart "Database (MongoDB)"
+
+actor actorAdmin
+rectangle "Technologie-Radar"{
+  rectangle frontendPart
+  rectangle backendPart
+  rectangle databasePart
+
+  actorAdmin --> frontendPart
+  frontendPart --> backendPart
+  backendPart --> databasePart
+}
+@enduml

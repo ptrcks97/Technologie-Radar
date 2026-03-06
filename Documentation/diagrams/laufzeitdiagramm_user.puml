@@ -1,0 +1,13 @@
+@startuml
+actor "CTO" as user
+participant "WebClient \n(UI und Frontend Service)" as Client
+participant "Backend API (REST)" as API
+database "MongoDB" as DB
+
+user -> Client: Erstellt User\nUser-Management Formular ausfüllen
+Client -> API: POST /api/users\nAuthorization:Bearer <token>\nPayload: User
+API -> DB: postUser(User)
+DB --> API: inserted(id)
+API --> Client: Status 201
+Client --> user: User wird angezeigt
+@enduml

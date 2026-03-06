@@ -1,0 +1,44 @@
+<mat-card appearance="outlined" class="user-row" (click)="toggleExpanded()">
+  <mat-card-header>
+    <div mat-card-avatar class="avatar">
+      <mat-icon aria-hidden="true">account_circle</mat-icon>
+    </div>
+    <mat-card-title>{{user.username}}</mat-card-title>
+
+    <span class="spacer"></span>
+    <button
+      mat-icon-button
+      type="button"
+      aria-label="Bearbeiten"
+      (click)="onUserUpdate.emit(user); $event.stopPropagation()"
+    >
+      <mat-icon>edit</mat-icon>
+    </button>
+
+    <button
+      mat-icon-button
+      type="button"
+      color="warn"
+      aria-label="löschen"
+      (click)="onUserDelete.emit(user); $event.stopPropagation()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-header>
+
+  @if(expanded){
+    <mat-card-content (click)="$event.stopPropagation()">
+      <mat-list>
+        <mat-list-item>
+          <mat-icon matListItemIcon>badge</mat-icon>
+          <div matListItemTitle>Role</div>
+          <div matListItemLine>{{user.role}}</div>
+        </mat-list-item>
+        <mat-list-item>
+          <mat-icon matListItemIcon>mail</mat-icon>
+          <div matListItemTitle>Email</div>
+          <div matListItemLine>{{user.email}}</div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card-content>
+  }
+</mat-card>

@@ -1,0 +1,15 @@
+<mat-toolbar>
+  <a mat-button routerLink="/tech-radar">TechRadarPage</a>
+  @if(auth.hasRole('CTO')){
+    <a mat-button routerLink="/user-management">User Management</a>
+  }
+
+  <span style ="flex: 1 1 auto;"></span>
+  @if(auth.isLoggedIn$ | async){
+    <button mat-button (click)="logout()">Logout</button>
+  }@else{
+    <button mat-button (click)="openLogin()">Login</button>
+  }
+</mat-toolbar>
+
+<router-outlet></router-outlet>

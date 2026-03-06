@@ -1,0 +1,26 @@
+<h2 mat-dialog-title>Login</h2>
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline" style="width: 100%">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" autocomplete="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" style="width: 100%">
+      <mat-label>Passwort</mat-label>
+      <input matInput type="password" formControlName="password"/>
+    </mat-form-field>
+
+    @if(error){
+      <div style="color:red">
+        {{error}}
+      </div>
+    }
+    <button type="submit" style="display:none"></button>
+  </form>
+</mat-dialog-content>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="cancel()">Abbrechen</button>
+  <button mat-raised-button color="primary" (click)="submit()" [disabled]="form.invalid">Login</button>
+</div>
