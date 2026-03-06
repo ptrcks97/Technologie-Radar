@@ -45,7 +45,6 @@ export class TechnologyRadarDiagramComponent {
     return (rInner + rOuter) / 2
   }
 
-  // Index-Lookups (key -> index)
   private readonly ringIndexByKey = new Map<RadarRing, number>(this.rings.map((r, i) => [r.key, i] as const));
   private readonly quadrantIndexByKey = new Map<RadarQuadrant, number>(this.quadrants.map((q, i) => [q.key, i] as const));
 
@@ -59,10 +58,10 @@ export class TechnologyRadarDiagramComponent {
 
   private quadrantAngleRange(quadrantIndex: number): { start: number; end: number } {
     switch (quadrantIndex) {
-      case 0: return { start: this.degToRad(270), end: this.degToRad(360) };
-      case 1: return { start: this.degToRad(0),   end: this.degToRad(90) };
-      case 2: return { start: this.degToRad(90),  end: this.degToRad(180) };
-      case 3: return { start: this.degToRad(180), end: this.degToRad(270) };
+      case 0: return { start: this.degToRad(180), end: this.degToRad(270) };
+      case 1: return { start: this.degToRad(270),   end: this.degToRad(360) };
+      case 2: return { start: this.degToRad(0),  end: this.degToRad(90) };
+      case 3: return { start: this.degToRad(90), end: this.degToRad(180) };
       default: return { start: 0, end: Math.PI / 2 };
     }
   }
@@ -74,7 +73,6 @@ export class TechnologyRadarDiagramComponent {
     const inner = this.ringEdges[ringIndex] ?? 0;
     const outer = this.ringEdges[ringIndex + 1] ?? this.ringEdges[this.ringEdges.length - 1];
 
-    // WICHTIG: item.radius muss eine number 0..1 sein (du verwendest radius, nicht radiusPos)
     const radius01 = inner + this.clamp01(item.radius) * (outer - inner);
     const r = radius01 * this.geometry.maxRadius;
 
